@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fibonacci App – Version 1.1</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #eef3ff;
+        margin: 0;
+        padding: 15px;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 30px;
+        margin-bottom: 0;
+        color: #003078;
+        font-weight: bold;
+    }
+
+    .version {
+        font-size: 14px;
+        color: #003078;
+        margin-bottom: 20px;
+    }
+
+    /* Kategorie-Buttons oben */
+    .category-wrapper {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .cat-btn {
+        padding: 12px 15px;
+        border-radius: 10px;
+        font-size: 15px;
+        border: none;
+        cursor: pointer;
+        width: 42%;
+        color: white;
+    }
+
+    .red { background: #ff5d5d; }
+    .blue { background: #4a7aff; }
+    .green { background: #3cbc6b; }
+    .violet { background: #b36bff; }
+
+    .category-title {
+        font-size: 16px;
+        margin-top: 10px;
+        color: #444;
+        font-style: italic;
+    }
+
+    /* Runde Lernkarte */
+    .card {
+        width: 70vw;
+        max-width: 260px;
+        height: 70vw;
+        max-height: 260px;
+        margin: 20px auto;
+        background: white;
+        border-radius: 50%;
+        padding: 20px;
+        box-shadow: 0 0 12px rgba(0,0,0,0.15);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        cursor: pointer;
+    }
+
+    .card h2 {
+        font-size: 18px;
+        margin-top: -5px;
+    }
+
+    .card p {
+        font-size: 14px;
+        margin-top: 8px;
+    }
+
+    /* Navigation unten – zwei Reihen */
+    .btn-row {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 10px;
+        flex-wrap: wrap;
+    }
+
+    button.action {
+        padding: 12px 18px;
+        border: none;
+        border-radius: 10px;
+        font-size: 15px;
+        cursor: pointer;
+        color: white;
+    }
+</style>
+</head>
+<body>
+
+<h1>Fibonacci-Zahl</h1>
+<div class="version">Version 1.1</div>
+
+<!-- Kategorie Buttons -->
+<div class="category-wrapper">
+    <button class="cat-btn red" onclick="setCategory(0)">Wer war Fibonacci?</button>
+    <button class="cat-btn blue" onclick="setCategory(1)">Fibonacci-Zahlen</button>
+    <button class="cat-btn green" onclick="setCategory(2)">Goldener Schnitt</button>
+    <button class="cat-btn violet" onclick="setCategory(3)">Natur & Beispiele</button>
+</div>
+
+<!-- Kategorietitel -->
+<div id="categoryTitle" class="category-title">Kategorie: Wer war Fibonacci?</div>
+
+<!-- Lernkarte -->
+<div id="card" class="card" onclick="nextCard()">
+    <h2 id="cardTitle">Lernkarte</h2>
+    <p id="cardText">Inhalt der Lernkarte.</p>
+</div>
+
+<!-- Navigation unten -->
+<div class="btn-row">
+    <button class="action red" onclick="prevCard()">Zurück</button>
+    <button class="action blue" onclick="nextCard()">Vor</button>
+</div>
+
+<div class="btn-row">
+    <button class="action green" onclick="copyCard()">Kopieren</button>
+    <button class="action violet" onclick="speakCard()">Vorlesen</button>
+</div>
+
+<script>
+/* 40 Lernkarten – 10 je Kategorie */
+const categories = [
+{
+    title: "Wer war Fibonacci?",
+    cards: [
+        {title: "Fibonacci – der Name", text: "Fibonacci hieß eigentlich Leonardo von Pisa."},
+        {title: "Seine Reise", text: "Er reiste als junger Mann viel und lernte andere Zahlensysteme kennen."},
+        {title: "Das Rechnen", text: "Er brachte die arabischen Zahlen nach Europa."},
+        {title: "Sein Buch", text: "Er schrieb das Buch Liber Abaci, das sehr berühmt wurde."},
+        {title: "Warum wichtig?", text: "Er half, das moderne Rechnen in Europa einzuführen."},
+        {title: "Die Händler", text: "Seine Methoden halfen besonders Kaufleuten beim Rechnen."},
+        {title: "Die Entdeckung", text: "Durch ein Kaninchenrätsel entdeckte er die Fibonacci-Folge."},
+        {title: "Die Zeit", text: "Er lebte im 12. und 13. Jahrhundert."},
+        {title: "Sein Einfluss", text: "Viele mathematische Begriffe wurden durch ihn bekannt."},
+        {title: "Sein Erbe", text: "Heute kennt fast jedes Kind die Fibonacci-Zahlen – dank ihm."}
+    ]
+},
+{
+    title: "Fibonacci-Zahlen",
+    cards: [
+        {title: "Start der Folge", text: "Die Folge beginnt mit 1 und 1."},
+        {title: "Bildung der Zahlen", text: "Jede neue Zahl ist die Summe der beiden davor."},
+        {title: "Die ersten Zahlen", text: "1, 1, 2, 3, 5, 8, 13, 21 …"},
+        {title: "Schnelles Wachstum", text: "Die Zahlen werden sehr schnell groß."},
+        {title: "Mathematische Schönheit", text: "Die Folge hat besondere Muster und Eigenschaften."},
+        {title: "In der Musik", text: "Manchmal tauchen Fibonacci-Zahlen in Rhythmen auf."},
+        {title: "In der Kunst", text: "Viele Werke enthalten Proportionen aus der Folge."},
+        {title: "In der Technik", text: "Programme und Algorithmen nutzen die Folge."},
+        {title: "Besondere Zahl 144", text: "Auch 144 gehört zur Fibonacci-Folge."},
+        {title: "Beispiel", text: "13 + 21 = 34 – wieder eine Fibonacci-Zahl."}
+    ]
+},
+{
+    title: "Goldener Schnitt",
+    cards: [
+        {title: "Verhältnis", text: "Der Goldene Schnitt teilt etwas in einem schönen Verhältnis."},
+        {title: "Zahl Phi", text: "Die Zahl dazu heißt Phi und ist ungefähr 1,618."},
+        {title: "Mathematische Verbindung", text: "Phi entsteht aus dem Verhältnis zweier Fibonacci-Zahlen."},
+        {title: "In der Natur", text: "Viele Pflanzen wachsen in goldenen Winkeln."},
+        {title: "In der Kunst", text: "Künstler nutzen den Goldenen Schnitt seit Jahrhunderten."},
+        {title: "In Gebäuden", text: "Viele alte Bauwerke haben diese Proportion."},
+        {title: "Schön fürs Auge", text: "Der Goldene Schnitt wirkt für uns besonders harmonisch."},
+        {title: "Quadrate", text: "Nebeneinander gelegte Fibonacci-Quadrate bilden eine Spirale."},
+        {title: "Spiralen", text: "Die bekannte Fibonacci-Spirale entsteht durch dieses Verhältnis."},
+        {title: "Warum wichtig?", text: "Er verbindet Mathematik, Natur und Kunst."}
+    ]
+},
+{
+    title: "Natur & Beispiele",
+    cards: [
+        {title: "Pflanzen", text: "Viele Blätter wachsen in Fibonacci-Mustern."},
+        {title: "Tannenzapfen", text: "Die Spiralen eines Zapfens folgen der Folge."},
+        {title: "Sonnenblumen", text: "Die Kerne bilden zwei Spiralen – eine links, eine rechts."},
+        {title: "Schneckenhäuser", text: "Viele Schneckenformen erinnern an Fibonacci-Spiralen."},
+        {title: "Galaxien", text: "Manche Galaxienarme folgen ähnlichen Spiralen."},
+        {title: "Bäume", text: "Verzweigungen können Fibonacci-Muster enthalten."},
+        {title: "Kaninchen", text: "Das berühmte Kaninchenrätsel führte zur Folge."},
+        {title: "Kristalle", text: "Manchmal wachsen Kristalle in besonderen Winkeln."},
+        {title: "Früchte", text: "Ananas und Artischocken zeigen Fibonacci-Zahlen."},
+        {title: "Warum?", text: "Weil die Natur oft nach effizienten Mustern wächst."}
+    ]
+}
+];
+
+let currentCategory = 0;
+let index = 0;
+
+/* Kategorie setzen */
+function setCategory(cat) {
+    currentCategory = cat;
+    index = 0;
+    document.getElementById("categoryTitle").innerText =
+        "Kategorie: " + categories[currentCategory].title;
+    updateCard();
+}
+
+/* Lernkarte aktualisieren */
+function updateCard() {
+    const c = categories[currentCategory].cards[index];
+    document.getElementById("cardTitle").innerText = c.title;
+    document.getElementById("cardText").innerText = c.text;
+}
+
+/* Navigation */
+function nextCard() {
+    index = (index + 1) % categories[currentCategory].cards.length;
+    updateCard();
+}
+
+function prevCard() {
+    index = (index - 1 + categories[currentCategory].cards.length) %
+            categories[currentCategory].cards.length;
+    updateCard();
+}
+
+/* Kopieren */
+function copyCard() {
+    const c = categories[currentCategory].cards[index];
+    navigator.clipboard.writeText(c.title + ": " + c.text);
+    alert("Text kopiert!");
+}
+
+/* Vorlesen */
+function speakCard() {
+    const c = categories[currentCategory].cards[index];
+    const msg = new SpeechSynthesisUtterance(c.title + ". " + c.text);
+    window.speechSynthesis.speak(msg);
+}
+
+/* Initiale Karte anzeigen */
+updateCard();
+</script>
+
+</body>
+</html>
